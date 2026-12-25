@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fasilitas — Institut Pertanian</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-40 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin-mobile lg:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <a href="../beranda/Beranda.html" class="flex items-center gap-gutter-sm shrink-0">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">eco</span>
+          </span>
+          <span class="font-headline text-title-lg text-light-on-surface">Institut Pertanian</span>
+        </a>
+
+        <nav aria-label="Navigasi utama" class="hidden lg:flex items-center gap-gutter-xs">
+          <a href="../beranda/Beranda.html" class="px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">Beranda</a>
+          <a href="../visi-misi/VisiMisi.html" class="px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">Visi &amp; Misi</a>
+          <a href="../program-studi/ProgramStudi.html" class="px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">Program Studi</a>
+          <a href="../fasilitas/Fasilitas.html" aria-current="page" class="px-gutter-md py-gutter-sm rounded bg-light-surface-variant text-light-primary font-label text-label-lg">Fasilitas</a>
+          <a href="../katalog-komoditas/KatalogKomoditas.html" class="px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">Katalog Komoditas</a>
+        </nav>
+
+        <div class="hidden lg:flex items-center gap-gutter-sm">
+          <a href="../login-admin/LoginAdmin.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
+            <span>Login Admin</span>
+          </a>
+        </div>
+
+        <button id="menu-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <div id="mobile-menu" hidden class="lg:hidden border-t border-light-outline-variant bg-light-surface-container-lowest px-page-margin-mobile py-gutter-md">
+        <nav aria-label="Navigasi seluler" class="flex flex-col gap-gutter-sm">
+          <a href="../beranda/Beranda.html" class="px-gutter-md py-3 min-h-12 flex items-center rounded text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low">Beranda</a>
+          <a href="../visi-misi/VisiMisi.html" class="px-gutter-md py-3 min-h-12 flex items-center rounded text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low">Visi &amp; Misi</a>
+          <a href="../program-studi/ProgramStudi.html" class="px-gutter-md py-3 min-h-12 flex items-center rounded text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low">Program Studi</a>
+          <a href="../fasilitas/Fasilitas.html" aria-current="page" class="px-gutter-md py-3 min-h-12 flex items-center rounded bg-light-surface-variant text-light-primary font-label text-label-lg">Fasilitas</a>
+          <a href="../katalog-komoditas/KatalogKomoditas.html" class="px-gutter-md py-3 min-h-12 flex items-center rounded text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low">Katalog Komoditas</a>
+          <a href="../login-admin/LoginAdmin.html" class="mt-gutter-xs inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-3 min-h-12 rounded bg-light-primary text-light-on-primary font-label text-label-lg">Login Admin</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 overflow-x-hidden">
+      <!-- Header -->
+      <section class="bg-light-surface-container-low border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-page-margin-mobile lg:px-page-margin py-section">
+          <div class="max-w-3xl flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-primary uppercase tracking-wider">Sarana Riset &amp; Praktikum</span>
+            <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
+              Fasilitas Laboratorium &amp; Kebun Percobaan
+            </h1>
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+              Infrastruktur riset berstandar nasional yang menunjang kegiatan praktikum mahasiswa, penelitian dosen, dan produksi benih unggul.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Facilities -->
+      <section class="py-section lg:py-section-lg">
+        <div class="max-w-7xl mx-auto px-page-margin-mobile lg:px-page-margin flex flex-col gap-section">
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl items-stretch">
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
+              <img src="../../images/fasilitas_lab.jpg" alt="Laboratorium Bioteknologi dan Kultur Jaringan Institut Pertanian" class="w-full h-64 object-cover">
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                <header class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Gedung Agronomi Lt. 2 • Kapasitas 40 Peneliti</span>
+                  <h2 data-design-text-token="title-lg" class="font-headline text-headline-sm text-light-on-surface">Laboratorium Bioteknologi &amp; Kultur Jaringan</h2>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Dilengkapi laminar air flow, ruang inkubasi suhu terkontrol, dan alat analisis DNA untuk perbanyakan bibit unggul bebas patogen.
+                </p>
+              </div>
+            </article>
+
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
+              <img src="../../images/fasilitas_greenhouse.jpg" alt="Rumah Kaca Pintar Hortikultura dengan irigasi tetes" class="w-full h-64 object-cover">
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                <header class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Kompleks Kebun Cimandala • 2.400 m²</span>
+                  <h2 data-design-text-token="title-lg" class="font-headline text-headline-sm text-light-on-surface">Smart Greenhouse Hortikultura Presisi</h2>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Rumah kaca otomatis dengan sensor kelembapan udara, kontrol pencahayaan, dan fertigasi tetes untuk budidaya melon dan cabai hibrida.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Supporting Facilities List -->
+          <div class="flex flex-col gap-gutter-lg">
+            <h2 class="font-headline text-headline-md text-light-on-surface">Unit Penunjang Lainnya</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+              <div class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+                <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">landscape</span>
+                <h3 class="font-headline text-title-lg text-light-on-surface">Kebun Percobaan Sukasari</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant">Lahan sawah irigasi teknis seluas 110 Ha untuk uji varietas padi, jagung, dan kedelai.</p>
+              </div>
+              <div class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+                <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">science</span>
+                <h3 class="font-headline text-title-lg text-light-on-surface">Laboratorium Analisis Tanah</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant">Layanan uji kesuburan tanah, kandungan NPK, dan mikroorganisme tanah bagi peneliti serta petani.</p>
+              </div>
+              <div class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+                <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">warehouse</span>
+                <h3 class="font-headline text-title-lg text-light-on-surface">Unit Pascapanen &amp; Bank Benih</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant">Fasilitas pengeringan gabah, sortasi mutu, dan penyimpanan benih bersuhu rendah.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-light-inverse-surface text-light-inverse-on-surface mt-auto">
+      <div class="max-w-7xl mx-auto px-page-margin-mobile lg:px-page-margin py-section">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-xl pb-section border-b border-light-on-surface-variant">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-harvest-yellow text-light-on-secondary-container">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">eco</span>
+              </span>
+              <span class="font-headline text-title-lg text-light-inverse-on-surface">Institut Pertanian</span>
+            </div>
+            <p class="font-body text-body-md text-light-outline-variant">
+              Pusat pendidikan tinggi, riset agronomi, dan pengembangan komoditas unggul berkelanjutan.
+            </p>
+          </div>
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 class="font-headline text-title-md text-light-inverse-on-surface">Profil &amp; Akademik</h3>
+            <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-light-outline-variant">
+              <li><a href="../beranda/Beranda.html" class="hover:text-harvest-yellow transition-colors duration-state-change">Beranda</a></li>
+              <li><a href="../visi-misi/VisiMisi.html" class="hover:text-harvest-yellow transition-colors duration-state-change">Visi &amp; Misi</a></li>
+              <li><a href="../program-studi/ProgramStudi.html" class="hover:text-harvest-yellow transition-colors duration-state-change">Program Studi</a></li>
+              <li><a href="../fasilitas/Fasilitas.html" class="hover:text-harvest-yellow transition-colors duration-state-change">Fasilitas Kampus</a></li>
+            </ul>
+          </div>
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 class="font-headline text-title-md text-light-inverse-on-surface">Layanan Komoditas</h3>
+            <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-light-outline-variant">
+              <li><a href="../katalog-komoditas/KatalogKomoditas.html" class="hover:text-harvest-yellow transition-colors duration-state-change">Katalog Komoditas</a></li>
+              <li><a href="../detail-komoditas/DetailKomoditas.html" class="hover:text-harvest-yellow transition-colors duration-state-change">Detail Komoditas</a></li>
+              <li><a href="../login-admin/LoginAdmin.html" class="hover:text-harvest-yellow transition-colors duration-state-change">Login Admin</a></li>
+              <li><a href="../crud-komoditas/CrudKomoditas.html" class="hover:text-harvest-yellow transition-colors duration-state-change">Kelola Komoditas (CRUD)</a></li>
+            </ul>
+          </div>
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 class="font-headline text-title-md text-light-inverse-on-surface">Kontak Kampus</h3>
+            <p class="font-body text-body-md text-light-outline-variant">Jl. Raya Agribisnis No. 1, Sukasari, Bogor 16680</p>
+            <p class="font-mono text-mono-sm text-light-outline-variant tabular-nums">(0251) 8622-642</p>
+            <p class="font-body text-body-md text-light-outline-variant">info@institutpertanian.ac.id</p>
+          </div>
+        </div>
+        <div class="pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+          <p class="font-body text-label-sm text-light-outline-variant">© 2026 Institut Pertanian. Seluruh hak cipta dilindungi.</p>
+          <p class="font-body text-label-sm text-light-outline-variant">Portal Akademik &amp; Kebun Percobaan</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const toggle = document.getElementById('menu-toggle');
+    const menu = document.getElementById('mobile-menu');
+    if (toggle && menu) {
+      toggle.addEventListener('click', () => {
+        const isHidden = menu.hasAttribute('hidden');
+        if (isHidden) {
+          menu.removeAttribute('hidden');
+          toggle.setAttribute('aria-expanded', 'true');
+        } else {
+          menu.setAttribute('hidden', '');
+          toggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+  </script>
+</body>
+</html>

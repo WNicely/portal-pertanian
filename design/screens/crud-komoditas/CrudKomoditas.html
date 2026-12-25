@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRUD Komoditas — Institut Pertanian</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Desktop Admin Sidebar -->
+    <aside aria-label="Navigasi Admin" class="hidden lg:flex lg:w-64 shrink-0 min-h-screen flex-col justify-between bg-light-surface-container-lowest border-r border-light-outline-variant p-gutter-lg">
+      <div class="flex flex-col gap-gutter-xl">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">eco</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-light-on-surface leading-tight">Institut Pertanian</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant">Panel Admin</span>
+          </div>
+        </div>
+
+        <nav class="flex flex-col gap-gutter-xs">
+          <button type="button" data-admin-tab="komoditas" class="admin-nav-btn w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-11 rounded bg-light-surface-variant text-light-primary font-label text-label-lg text-left">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">inventory_2</span>
+            <span>Komoditas</span>
+          </button>
+          <button type="button" data-admin-tab="berita" class="admin-nav-btn w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-11 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-lg text-left transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">newspaper</span>
+            <span>Berita</span>
+          </button>
+          <button type="button" data-admin-tab="pengumuman" class="admin-nav-btn w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-11 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-lg text-left transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">campaign</span>
+            <span>Pengumuman</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-lg border-t border-light-outline-variant flex flex-col gap-gutter-sm">
+        <a href="../login-admin/LoginAdmin.html" class="w-full inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-11 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-error hover:bg-light-error-container hover:text-light-on-error-container font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">logout</span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Mobile Admin Header & Drawer -->
+    <header class="lg:hidden sticky top-0 z-40 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="px-page-margin-mobile h-16 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">eco</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-light-on-surface leading-tight">Institut Pertanian</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant">Panel Admin</span>
+          </div>
+        </div>
+
+        <button id="menu-toggle" type="button" aria-label="Buka menu admin" aria-expanded="false" class="inline-flex items-center justify-center w-11 h-11 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <div id="mobile-menu" hidden class="border-t border-light-outline-variant bg-light-surface-container-lowest px-page-margin-mobile py-gutter-md">
+        <nav aria-label="Menu admin seluler" class="flex flex-col gap-gutter-sm">
+          <button type="button" data-admin-tab="komoditas" class="admin-nav-btn w-full flex items-center gap-gutter-sm px-gutter-md py-3 min-h-12 rounded bg-light-surface-variant text-light-primary font-label text-label-lg text-left">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">inventory_2</span>
+            <span>Komoditas</span>
+          </button>
+          <button type="button" data-admin-tab="berita" class="admin-nav-btn w-full flex items-center gap-gutter-sm px-gutter-md py-3 min-h-12 rounded text-light-on-surface font-label text-label-lg text-left hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">newspaper</span>
+            <span>Berita</span>
+          </button>
+          <button type="button" data-admin-tab="pengumuman" class="admin-nav-btn w-full flex items-center gap-gutter-sm px-gutter-md py-3 min-h-12 rounded text-light-on-surface font-label text-label-lg text-left hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">campaign</span>
+            <span>Pengumuman</span>
+          </button>
+          <a href="../login-admin/LoginAdmin.html" class="mt-gutter-xs inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-3 min-h-12 rounded border border-light-outline-variant text-light-error font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">logout</span>
+            <span>Logout</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 py-gutter-xl lg:py-section overflow-x-hidden">
+      <div class="max-w-6xl mx-auto px-page-margin-mobile lg:px-page-margin flex flex-col gap-gutter-xl">
+
+        <!-- Header & Primary Action -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-primary uppercase tracking-wider">Panel Administrator Kebun</span>
+            <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface">
+              Kelola Data Komoditas (CRUD)
+            </h1>
+          </div>
+          <button
+            id="btn-open-modal"
+            type="button"
+            data-component-id="button-with-icon"
+            data-component-type="button"
+            data-component-variant="with-icon"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 sm:py-gutter-sm min-h-12 sm:min-h-11 rounded bg-light-primary text-light-on-primary font-label hover:bg-light-primary-container transition-colors duration-state-change"
+          >
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Tambah Komoditas</span>
+          </button>
+        </div>
+
+        <!-- Summary Metrics -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <div class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Total Komoditas</span>
+            <span id="stat-total" class="font-headline text-headline-md text-light-on-surface tabular-nums">6</span>
+          </div>
+          <div class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Siap Panen</span>
+            <span id="stat-siap" class="font-headline text-headline-md text-light-primary tabular-nums">3</span>
+          </div>
+          <div class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Masa Tanam</span>
+            <span id="stat-tanam" class="font-headline text-headline-md text-light-secondary tabular-nums">2</span>
+          </div>
+          <div class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Stok Habis</span>
+            <span id="stat-habis" class="font-headline text-headline-md text-light-error tabular-nums">1</span>
+          </div>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="w-full sm:w-80">
+            <label data-component-id="input-field-search" data-component-type="input-field" data-component-variant="search" class="flex flex-col gap-gutter-xs">
+              <span class="sr-only">Cari komoditas di tabel</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined absolute left-3 text-title-lg text-light-on-surface-variant pointer-events-none" aria-hidden="true">search</span>
+                <input
+                  id="crud-search"
+                  type="search"
+                  placeholder="Cari nama komoditas atau kebun..."
+                  class="w-full min-h-12 sm:min-h-11 pl-10 pr-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+                >
+              </div>
+            </label>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant">
+            Menampilkan daftar komoditas kebun percobaan aktif.
+          </p>
+        </div>
+
+        <!-- Desktop Data Table -->
+        <div class="hidden md:block w-full overflow-x-auto rounded-md border border-light-outline-variant bg-light-surface-container-lowest">
+          <!-- COMPONENT: table-interactive -->
+          <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Kode</span></th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Nama Komoditas</span></th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Kategori</span></th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Lokasi Kebun</span></th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Masa Panen</span></th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Status</span></th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Aksi</span></th>
+                </tr>
+              </thead>
+              <tbody id="crud-tbody" class="divide-y divide-light-outline-variant">
+                <!-- Rows populated by inline script for live CRUD -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Mobile Card List -->
+        <div id="crud-mobile-list" class="md:hidden flex flex-col gap-gutter-md">
+          <!-- Cards populated by inline script for mobile 360px -->
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Add / Edit Modal -->
+    <div id="crud-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center bg-light-on-surface/50 p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <h2 id="modal-title" class="font-headline text-headline-sm text-light-on-surface">Tambah Komoditas Baru</h2>
+          <button id="btn-close-modal" type="button" aria-label="Tutup dialog" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <form id="crud-form" class="flex flex-col gap-gutter-md">
+          <input type="hidden" id="edit-index" value="-1">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface">Nama Komoditas</span>
+            <input id="field-nama" type="text" required placeholder="Contoh: Padi Varietas Agrona-3S" class="w-full min-h-11 px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface">Kategori</span>
+              <select id="field-kategori" class="w-full min-h-11 px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option value="Tanaman Pangan">Tanaman Pangan</option>
+                <option value="Hortikultura">Hortikultura</option>
+                <option value="Perkebunan">Perkebunan</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface">Foto Komoditas</span>
+              <select id="field-foto" class="w-full min-h-11 px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option value="../../images/komoditas_padi.jpg">komoditas_padi.jpg</option>
+                <option value="../../images/komoditas_melon.jpg">komoditas_melon.jpg</option>
+                <option value="../../images/komoditas_jagung.jpg">komoditas_jagung.jpg</option>
+                <option value="../../images/komoditas_kopi.jpg">komoditas_kopi.jpg</option>
+                <option value="../../images/komoditas_cabai.jpg">komoditas_cabai.jpg</option>
+                <option value="../../images/komoditas_kedelai.jpg">komoditas_kedelai.jpg</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface">Deskripsi Komoditas</span>
+            <textarea id="field-deskripsi" rows="3" required placeholder="Tuliskan deskripsi singkat varietas, keunggulan, dan catatan budidaya..." class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"></textarea>
+          </label>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface">Lokasi Kebun</span>
+              <input id="field-lokasi" type="text" required placeholder="Kebun Sukasari Blok A1" class="w-full min-h-11 px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface">Masa Panen (Hari)</span>
+              <input id="field-panen" type="number" min="1" required placeholder="90" class="w-full min-h-11 px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+          </div>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface">Status</span>
+            <select id="field-status" class="w-full min-h-11 px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <option value="Siap Panen">Siap Panen</option>
+              <option value="Masa Tanam">Masa Tanam</option>
+              <option value="Stok Habis">Stok Habis</option>
+            </select>
+          </label>
+
+          <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-gutter-sm pt-gutter-sm">
+            <button id="btn-cancel-modal" type="button" class="px-gutter-lg py-3 sm:py-gutter-sm min-h-12 sm:min-h-11 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low">Batal</button>
+            <button type="submit" class="px-gutter-lg py-3 sm:py-gutter-sm min-h-12 sm:min-h-11 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">Simpan Komoditas</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Delete Confirmation Dialog -->
+    <div id="delete-confirm-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center bg-light-on-surface/50 p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+      <div class="w-full max-w-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex items-start gap-gutter-md">
+          <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-error-container text-light-on-error-container shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">warning</span>
+          </span>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 id="delete-modal-title" class="font-headline text-headline-sm text-light-on-surface">Hapus Komoditas?</h2>
+            <p id="delete-modal-desc" class="font-body text-body-md text-light-on-surface-variant">
+              Apakah Anda yakin ingin menghapus data komoditas ini? Tindakan ini tidak dapat dibatalkan.
+            </p>
+          </div>
+        </div>
+        <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-gutter-sm pt-gutter-xs">
+          <button id="btn-cancel-delete" type="button" class="px-gutter-lg py-3 sm:py-gutter-sm min-h-12 sm:min-h-11 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low">
+            Batal
+          </button>
+          <button id="btn-confirm-delete" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-3 sm:py-gutter-sm min-h-12 sm:min-h-11 rounded bg-light-error text-light-on-error font-label text-label-lg hover:opacity-90">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+            <span>Ya, Hapus</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const toggle = document.getElementById('menu-toggle');
+    const menu = document.getElementById('mobile-menu');
+    if (toggle && menu) {
+      toggle.addEventListener('click', () => {
+        const isHidden = menu.hasAttribute('hidden');
+        if (isHidden) {
+          menu.removeAttribute('hidden');
+          toggle.setAttribute('aria-expanded', 'true');
+        } else {
+          menu.setAttribute('hidden', '');
+          toggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+
+    const adminNavBtns = document.querySelectorAll('.admin-nav-btn');
+    adminNavBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tab = btn.getAttribute('data-admin-tab');
+        adminNavBtns.forEach(b => {
+          const isMatch = b.getAttribute('data-admin-tab') === tab;
+          if (isMatch) {
+            b.classList.add('bg-light-surface-variant', 'text-light-primary');
+            b.classList.remove('text-light-on-surface-variant', 'text-light-on-surface');
+          } else {
+            b.classList.remove('bg-light-surface-variant', 'text-light-primary');
+            b.classList.add('text-light-on-surface-variant');
+          }
+        });
+        if (menu && !menu.hasAttribute('hidden')) {
+          menu.setAttribute('hidden', '');
+          if (toggle) toggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+
+    let items = [
+      { kode: 'KMD-01', nama: 'Padi Varietas Agrona-3S', kategori: 'Tanaman Pangan', foto: '../../images/komoditas_padi.jpg', deskripsi: 'Varietas padi sawah tipe baru hasil pemuliaan Institut Pertanian dengan potensi hasil 8,5 ton/ha.', lokasi: 'Kebun Sukasari Blok A1', panen: 112, status: 'Siap Panen' },
+      { kode: 'KMD-02', nama: 'Melon Golden Cimandala', kategori: 'Hortikultura', foto: '../../images/komoditas_melon.jpg', deskripsi: 'Melon hidroponik rumah kaca dengan tingkat kemanisan 14-16 Brix dan daging buah renyah.', lokasi: 'Smart Greenhouse Cimandala', panen: 68, status: 'Siap Panen' },
+      { kode: 'KMD-03', nama: 'Jagung Hibrida Nusantara', kategori: 'Tanaman Pangan', foto: '../../images/komoditas_jagung.jpg', deskripsi: 'Jagung hibrida toleran kekeringan untuk lahan kering dataran rendah.', lokasi: 'Kebun Jonggol Blok C2', panen: 95, status: 'Masa Tanam' },
+      { kode: 'KMD-04', nama: 'Kopi Arabika Pasundan', kategori: 'Perkebunan', foto: '../../images/komoditas_kopi.jpg', deskripsi: 'Kopi arabika dataran tinggi dengan profil rasa citrus dan karamel.', lokasi: 'Kebun Pasirsari (1.200 mdpl)', panen: 240, status: 'Siap Panen' },
+      { kode: 'KMD-05', nama: 'Cabai Merah Hibrida', kategori: 'Hortikultura', foto: '../../images/komoditas_cabai.jpg', deskripsi: 'Cabai merah besar tahan penyakit antraknosa dengan buah seragam.', lokasi: 'Kebun Cibitung Blok D4', panen: 80, status: 'Masa Tanam' },
+      { kode: 'KMD-06', nama: 'Kedelai Edamame Tropis', kategori: 'Tanaman Pangan', foto: '../../images/komoditas_kedelai.jpg', deskripsi: 'Kedelai sayur berbiji besar adaptif iklim tropis.', lokasi: 'Kebun Sukasari Blok B3', panen: 72, status: 'Stok Habis' }
+    ];
+
+    const tbody = document.getElementById('crud-tbody');
+    const mobileList = document.getElementById('crud-mobile-list');
+    const searchInput = document.getElementById('crud-search');
+    const modal = document.getElementById('crud-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const form = document.getElementById('crud-form');
+    const editIndexInput = document.getElementById('edit-index');
+    const deleteModal = document.getElementById('delete-confirm-modal');
+    const deleteDesc = document.getElementById('delete-modal-desc');
+    let pendingDeleteIndex = -1;
+
+    function badgeClass(status) {
+      if (status === 'Siap Panen') return 'bg-light-surface-variant text-light-primary';
+      if (status === 'Masa Tanam') return 'bg-light-secondary-container text-light-on-secondary-container';
+      return 'bg-light-error-container text-light-on-error-container';
+    }
+
+    function renderTable() {
+      const q = (searchInput ? searchInput.value : '').toLowerCase().trim();
+      const filtered = items
+        .map((item, idx) => ({ ...item, idx }))
+        .filter(item => !q || item.nama.toLowerCase().includes(q) || item.lokasi.toLowerCase().includes(q));
+
+      tbody.innerHTML = filtered.map(item => `
+        <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <td class="px-gutter-md py-gutter-md font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${item.kode}</td>
+          <td class="px-gutter-md py-gutter-md font-label text-label-lg text-light-on-surface">${item.nama}</td>
+          <td class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface-variant">${item.kategori}</td>
+          <td class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface-variant">${item.lokasi}</td>
+          <td class="px-gutter-md py-gutter-md font-mono text-mono-sm text-light-on-surface tabular-nums">${item.panen} Hari</td>
+          <td class="px-gutter-md py-gutter-md">
+            <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm ${badgeClass(item.status)}">${item.status}</span>
+          </td>
+          <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap">
+            <button type="button" onclick="openEdit(${item.idx})" class="font-label text-label-lg text-light-primary hover:underline mr-gutter-md">Ubah</button>
+            <button type="button" onclick="deleteItem(${item.idx})" class="font-label text-label-lg text-light-error hover:underline">Hapus</button>
+          </td>
+        </tr>
+      `).join('');
+
+      if (mobileList) {
+        mobileList.innerHTML = filtered.map(item => `
+          <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${item.kode}</span>
+              <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm ${badgeClass(item.status)}">${item.status}</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-title-lg text-light-on-surface">${item.nama}</h2>
+              <p class="font-label text-label-sm text-light-primary">${item.kategori}</p>
+            </div>
+            <dl class="grid grid-cols-2 gap-gutter-sm py-gutter-sm border-y border-light-outline-variant">
+              <div class="flex flex-col gap-gutter-xs">
+                <dt class="font-label text-label-sm text-light-on-surface-variant">Lokasi Kebun</dt>
+                <dd class="font-body text-body-md text-light-on-surface">${item.lokasi}</dd>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <dt class="font-label text-label-sm text-light-on-surface-variant">Masa Panen</dt>
+                <dd class="font-mono text-body-md text-light-on-surface tabular-nums">${item.panen} Hari</dd>
+              </div>
+            </dl>
+            <div class="flex items-center gap-gutter-sm pt-gutter-xs">
+              <button type="button" onclick="openEdit(${item.idx})" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-3 min-h-12 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary font-label text-label-lg hover:bg-light-surface-container-low">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+                <span>Ubah</span>
+              </button>
+              <button type="button" onclick="deleteItem(${item.idx})" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-3 min-h-12 rounded border border-light-error/30 bg-light-error-container text-light-on-error-container font-label text-label-lg">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                <span>Hapus</span>
+              </button>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      document.getElementById('stat-total').textContent = items.length;
+      document.getElementById('stat-siap').textContent = items.filter(i => i.status === 'Siap Panen').length;
+      document.getElementById('stat-tanam').textContent = items.filter(i => i.status === 'Masa Tanam').length;
+      document.getElementById('stat-habis').textContent = items.filter(i => i.status === 'Stok Habis').length;
+    }
+
+    function openAdd() {
+      editIndexInput.value = '-1';
+      modalTitle.textContent = 'Tambah Komoditas Baru';
+      form.reset();
+      modal.removeAttribute('hidden');
+    }
+
+    window.openEdit = function(idx) {
+      const item = items[idx];
+      editIndexInput.value = String(idx);
+      modalTitle.textContent = 'Ubah Data Komoditas';
+      document.getElementById('field-nama').value = item.nama;
+      document.getElementById('field-kategori').value = item.kategori;
+      document.getElementById('field-foto').value = item.foto || '../../images/komoditas_padi.jpg';
+      document.getElementById('field-deskripsi').value = item.deskripsi || '';
+      document.getElementById('field-lokasi').value = item.lokasi;
+      document.getElementById('field-panen').value = item.panen;
+      document.getElementById('field-status').value = item.status;
+      modal.removeAttribute('hidden');
+    };
+
+    window.deleteItem = function(idx) {
+      const item = items[idx];
+      if (!item || !deleteModal) return;
+      pendingDeleteIndex = idx;
+      if (deleteDesc) {
+        deleteDesc.textContent = `Apakah Anda yakin ingin menghapus "${item.nama}" (${item.kode})? Tindakan ini tidak dapat dibatalkan.`;
+      }
+      deleteModal.removeAttribute('hidden');
+    };
+
+    function closeDeleteModal() {
+      pendingDeleteIndex = -1;
+      if (deleteModal) deleteModal.setAttribute('hidden', '');
+    }
+
+    const btnCancelDelete = document.getElementById('btn-cancel-delete');
+    const btnConfirmDelete = document.getElementById('btn-confirm-delete');
+    if (btnCancelDelete) btnCancelDelete.addEventListener('click', closeDeleteModal);
+    if (btnConfirmDelete) {
+      btnConfirmDelete.addEventListener('click', () => {
+        if (pendingDeleteIndex >= 0 && pendingDeleteIndex < items.length) {
+          items.splice(pendingDeleteIndex, 1);
+          renderTable();
+        }
+        closeDeleteModal();
+      });
+    }
+
+    function closeModal() {
+      modal.setAttribute('hidden', '');
+    }
+
+    document.getElementById('btn-open-modal').addEventListener('click', openAdd);
+    document.getElementById('btn-close-modal').addEventListener('click', closeModal);
+    document.getElementById('btn-cancel-modal').addEventListener('click', closeModal);
+    if (searchInput) searchInput.addEventListener('input', renderTable);
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const idx = parseInt(editIndexInput.value, 10);
+      const entry = {
+        kode: idx >= 0 ? items[idx].kode : `KMD-0${items.length + 1}`,
+        nama: document.getElementById('field-nama').value.trim(),
+        kategori: document.getElementById('field-kategori').value,
+        foto: document.getElementById('field-foto').value,
+        deskripsi: document.getElementById('field-deskripsi').value.trim(),
+        lokasi: document.getElementById('field-lokasi').value.trim(),
+        panen: parseInt(document.getElementById('field-panen').value, 10) || 90,
+        status: document.getElementById('field-status').value
+      };
+      if (idx >= 0) {
+        items[idx] = entry;
+      } else {
+        items.unshift(entry);
+      }
+      closeModal();
+      renderTable();
+    });
+
+    renderTable();
+  </script>
+</body>
+</html>

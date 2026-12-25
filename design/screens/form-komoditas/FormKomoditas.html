@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Tambah/Edit Komoditas — Institut Pertanian</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Desktop Admin Sidebar -->
+    <aside aria-label="Navigasi Admin" class="hidden lg:flex lg:w-64 shrink-0 min-h-screen flex-col justify-between bg-light-surface-container-lowest border-r border-light-outline-variant p-gutter-lg">
+      <div class="flex flex-col gap-gutter-xl">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">eco</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-light-on-surface leading-tight">Institut Pertanian</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant">Panel Admin</span>
+          </div>
+        </div>
+
+        <nav class="flex flex-col gap-gutter-xs">
+          <a href="../crud-komoditas/CrudKomoditas.html" aria-current="page" class="w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-11 rounded bg-light-surface-variant text-light-primary font-label text-label-lg text-left">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">inventory_2</span>
+            <span>Komoditas</span>
+          </a>
+          <a href="../crud-komoditas/CrudKomoditas.html#berita" class="w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-11 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-lg text-left transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">newspaper</span>
+            <span>Berita</span>
+          </a>
+          <a href="../crud-komoditas/CrudKomoditas.html#pengumuman" class="w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-11 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-lg text-left transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">campaign</span>
+            <span>Pengumuman</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-lg border-t border-light-outline-variant flex flex-col gap-gutter-sm">
+        <a href="../login-admin/LoginAdmin.html" class="w-full inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-11 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-error hover:bg-light-error-container hover:text-light-on-error-container font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">logout</span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Mobile Admin Header & Drawer -->
+    <header class="lg:hidden sticky top-0 z-40 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="px-page-margin-mobile h-16 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">eco</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-light-on-surface leading-tight">Institut Pertanian</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant">Panel Admin</span>
+          </div>
+        </div>
+
+        <button id="menu-toggle" type="button" aria-label="Buka menu admin" aria-expanded="false" class="inline-flex items-center justify-center w-11 h-11 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <div id="mobile-menu" hidden class="border-t border-light-outline-variant bg-light-surface-container-lowest px-page-margin-mobile py-gutter-md">
+        <nav aria-label="Menu admin seluler" class="flex flex-col gap-gutter-sm">
+          <a href="../crud-komoditas/CrudKomoditas.html" aria-current="page" class="w-full flex items-center gap-gutter-sm px-gutter-md py-3 min-h-12 rounded bg-light-surface-variant text-light-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">inventory_2</span>
+            <span>Komoditas</span>
+          </a>
+          <a href="../crud-komoditas/CrudKomoditas.html#berita" class="w-full flex items-center gap-gutter-sm px-gutter-md py-3 min-h-12 rounded text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">newspaper</span>
+            <span>Berita</span>
+          </a>
+          <a href="../crud-komoditas/CrudKomoditas.html#pengumuman" class="w-full flex items-center gap-gutter-sm px-gutter-md py-3 min-h-12 rounded text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">campaign</span>
+            <span>Pengumuman</span>
+          </a>
+          <a href="../login-admin/LoginAdmin.html" class="mt-gutter-xs inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-3 min-h-12 rounded border border-light-outline-variant text-light-error font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">logout</span>
+            <span>Logout</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 py-gutter-xl lg:py-section overflow-x-hidden">
+      <div class="max-w-4xl mx-auto px-page-margin-mobile lg:px-page-margin flex flex-col gap-gutter-lg">
+
+        <!-- Breadcrumb Back Link -->
+        <div>
+          <a href="../crud-komoditas/CrudKomoditas.html" class="inline-flex items-center gap-gutter-xs py-2 min-h-11 font-label text-label-lg text-light-primary hover:underline">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span>Kembali ke Daftar Komoditas</span>
+          </a>
+        </div>
+
+        <!-- Page Heading -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-primary uppercase tracking-wider">Panel Administrator Kebun</span>
+          <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface">
+            Form Tambah / Edit Komoditas
+          </h1>
+          <p class="font-body text-body-md text-light-on-surface-variant">
+            Lengkapi rincian varietas, unggah foto terbaru, serta perbarui lokasi kebun dan status masa panen.
+          </p>
+        </div>
+
+        <!-- Form Card -->
+        <form id="komoditas-form" action="../crud-komoditas/CrudKomoditas.html" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
+
+          <!-- Nama & Kategori -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Nama Komoditas</span>
+              <input
+                id="nama-komoditas"
+                type="text"
+                required
+                value="Padi Varietas Agrona-3S"
+                placeholder="Contoh: Padi Varietas Agrona-3S"
+                class="w-full min-h-11 px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+              >
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface">Kategori</span>
+              <select
+                id="kategori-komoditas"
+                class="w-full min-h-11 px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+              >
+                <option value="Tanaman Pangan" selected>Tanaman Pangan</option>
+                <option value="Hortikultura">Hortikultura</option>
+                <option value="Perkebunan">Perkebunan</option>
+              </select>
+            </label>
+          </div>
+
+          <!-- Unggah Foto -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface">Unggah Foto Komoditas</span>
+            <div class="rounded-md border border-dashed border-light-outline-variant bg-light-surface-container-low p-gutter-md flex flex-col sm:flex-row items-start sm:items-center gap-gutter-md">
+              <img
+                id="foto-preview"
+                src="../../images/komoditas_padi.jpg"
+                alt="Pratinjau foto komoditas"
+                class="w-full sm:w-36 h-24 object-cover rounded border border-light-outline-variant bg-light-surface-container-lowest shrink-0"
+              >
+              <div class="flex flex-col gap-gutter-xs flex-1">
+                <label for="unggah-foto" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-10 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary font-label text-label-lg hover:bg-light-surface-container cursor-pointer self-start transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">upload</span>
+                  <span>Pilih Berkas Foto</span>
+                </label>
+                <input id="unggah-foto" type="file" accept="image/png, image/jpeg, image/webp" class="sr-only">
+                <p id="foto-filename" class="font-body text-label-sm text-light-on-surface-variant">
+                  Format JPG, PNG, atau WebP (maks. 5 MB). Saat ini: komoditas_padi.jpg
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Deskripsi -->
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface">Deskripsi</span>
+            <textarea
+              id="deskripsi-komoditas"
+              rows="4"
+              required
+              placeholder="Tuliskan karakteristik varietas, keunggulan agronomi, dan catatan budidaya..."
+              class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+            >Varietas padi sawah tipe baru hasil pemuliaan Institut Pertanian dengan batang kokoh, jumlah gabah per malai tinggi, dan ketahanan baik terhadap hama wereng batang cokelat.</textarea>
+          </label>
+
+          <!-- Lokasi Kebun, Masa Panen, Status -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface">Lokasi Kebun</span>
+              <input
+                id="lokasi-kebun"
+                type="text"
+                required
+                value="Kebun Sukasari Blok A1"
+                placeholder="Contoh: Kebun Sukasari Blok A1"
+                class="w-full min-h-11 px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+              >
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface">Masa Panen (Hari)</span>
+              <input
+                id="masa-panen"
+                type="number"
+                min="1"
+                required
+                value="112"
+                placeholder="Contoh: 112"
+                class="w-full min-h-11 px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+              >
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface">Status</span>
+              <select
+                id="status-komoditas"
+                class="w-full min-h-11 px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+              >
+                <option value="Siap Panen" selected>Siap Panen</option>
+                <option value="Masa Tanam">Masa Tanam</option>
+                <option value="Stok Habis">Stok Habis</option>
+              </select>
+            </label>
+          </div>
+
+          <!-- Actions: Simpan & Batal -->
+          <div class="pt-gutter-md border-t border-light-outline-variant flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-gutter-md sm:gap-gutter-sm">
+            <a
+              href="../crud-komoditas/CrudKomoditas.html"
+              class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-3 sm:py-gutter-sm min-h-12 sm:min-h-11 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change"
+            >
+              <span>Batal</span>
+            </a>
+            <button
+              type="submit"
+              data-component-id="button-primary"
+              data-component-type="button"
+              data-component-variant="primary"
+              class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 sm:py-gutter-sm min-h-12 sm:min-h-11 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change"
+            >
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">save</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Simpan</span>
+            </button>
+          </div>
+        </form>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    const toggle = document.getElementById('menu-toggle');
+    const menu = document.getElementById('mobile-menu');
+    if (toggle && menu) {
+      toggle.addEventListener('click', () => {
+        const isHidden = menu.hasAttribute('hidden');
+        if (isHidden) {
+          menu.removeAttribute('hidden');
+          toggle.setAttribute('aria-expanded', 'true');
+        } else {
+          menu.setAttribute('hidden', '');
+          toggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+
+    const fileInput = document.getElementById('unggah-foto');
+    const previewImg = document.getElementById('foto-preview');
+    const fileLabel = document.getElementById('foto-filename');
+    if (fileInput && previewImg && fileLabel) {
+      fileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        fileLabel.textContent = `Berkas dipilih: ${file.name}`;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          previewImg.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+  </script>
+</body>
+</html>
