@@ -1,0 +1,43 @@
+<?php
+
+return [
+    'accepted' => 'Kolom :attribute harus diterima.',
+    'boolean' => 'Kolom :attribute harus berupa nilai benar atau salah.',
+    'date' => 'Kolom :attribute harus berupa tanggal yang valid.',
+    'email' => 'Kolom :attribute harus berupa alamat email yang valid.',
+    'file' => 'Kolom :attribute harus berupa berkas.',
+    'image' => 'Kolom :attribute harus berupa gambar.',
+    'in' => 'Kolom :attribute yang dipilih tidak valid.',
+    'integer' => 'Kolom :attribute harus berupa bilangan bulat.',
+    'max' => [
+        'file' => 'Ukuran :attribute tidak boleh lebih dari :max KB.',
+        'numeric' => 'Kolom :attribute tidak boleh lebih dari :max.',
+        'string' => 'Kolom :attribute tidak boleh lebih dari :max karakter.',
+    ],
+    'mimes' => 'Kolom :attribute harus berformat :values.',
+    'min' => [
+        'numeric' => 'Kolom :attribute minimal :min.',
+        'string' => 'Kolom :attribute minimal :min karakter.',
+    ],
+    'numeric' => 'Kolom :attribute harus berupa angka.',
+    'required' => 'Kolom :attribute wajib diisi.',
+    'string' => 'Kolom :attribute harus berupa teks.',
+    'unique' => 'Nilai :attribute sudah digunakan.',
+    'uploaded' => 'Gagal mengunggah :attribute.',
+    'attributes' => [
+        'kode' => 'kode komoditas',
+        'nama' => 'nama',
+        'kategori' => 'kategori',
+        'foto' => 'foto',
+        'deskripsi' => 'deskripsi',
+        'lokasi_kebun' => 'lokasi kebun',
+        'masa_panen' => 'masa panen',
+        'status' => 'status',
+        'judul' => 'judul',
+        'isi' => 'isi',
+        'gambar' => 'gambar',
+        'tanggal' => 'tanggal',
+        'email' => 'email',
+        'password' => 'kata sandi',
+    ],
+];
