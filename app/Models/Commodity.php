@@ -37,6 +37,6 @@ class Commodity extends Model
             return asset($foto);
         }
 
-        return asset(Storage::url($foto));
+        return Storage::disk(config('filesystems.upload'))->url($foto);
     }
 }

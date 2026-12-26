@@ -24,6 +24,6 @@ class News extends Model
             return asset($gambar);
         }
 
-        return asset(Storage::url($gambar));
+        return Storage::disk(config('filesystems.upload'))->url($gambar);
     }
 }

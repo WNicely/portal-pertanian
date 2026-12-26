@@ -9,7 +9,7 @@ trait HandlesImageUpload
 {
     protected function uploadImage(?UploadedFile $file, string $folder): ?string
     {
-        return $file?->store($folder, 'public');
+        return $file?->store($folder, config('filesystems.upload'));
     }
 
     protected function replaceImage(?UploadedFile $file, ?string $current, string $folder): ?string
@@ -20,13 +20,15 @@ trait HandlesImageUpload
 
         $this->deleteImage($current);
 
-        return $file->store($folder, 'public');
+        return $file->store($folder, config('filesystems.upload'));
     }
 
     protected function deleteImage(?string $path): void
     {
-        if ($path && ! str_starts_with($path, 'images/') && Storage::disk('public')->exists($path)) {
-            Storage::disk('public')->delete($path);
+        $disk = Storage::disk(config('filesystems.upload'));
+
+        if ($path && ! str_starts_with($path, 'images/') && $disk->exists($path)) {
+            $disk->delete($path);
         }
     }
 }

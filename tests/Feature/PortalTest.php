@@ -247,4 +247,20 @@ class PortalTest extends TestCase
             ->assertRedirect(route('admin.pengumuman.index'));
         $this->assertDatabaseMissing('announcements', ['id' => $pengumuman->id]);
     }
+
+    public function test_url_foto_mengikuti_disk_unggah(): void
+    {
+        config()->set('filesystems.upload', 's3');
+        config()->set('filesystems.disks.s3.url', 'https://contoh.storage/public');
+
+        $komoditas = new Commodity(['foto' => 'komoditas/padi.jpg']);
+        $berita = new News(['gambar' => 'berita/panen.jpg']);
+
+        $this->assertSame('https://contoh.storage/public/komoditas/padi.jpg', $komoditas->foto_url);
+        $this->assertSame('https://contoh.storage/public/berita/panen.jpg', $berita->gambar_url);
+        $this->assertSame(
+            asset('images/komoditas_padi.jpg'),
+            (new Commodity(['foto' => 'images/komoditas_padi.jpg']))->foto_url
+        );
+    }
 }
