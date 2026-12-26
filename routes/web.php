@@ -14,6 +14,7 @@ Route::get('/program-studi', [PublicController::class, 'programStudi'])->name('p
 Route::get('/fasilitas', [PublicController::class, 'fasilitas'])->name('fasilitas');
 Route::get('/katalog-komoditas', [CatalogController::class, 'index'])->name('katalog.index');
 Route::get('/katalog-komoditas/{commodity}', [CatalogController::class, 'show'])->name('katalog.show');
+Route::get('/sumber-foto', [PublicController::class, 'sumberFoto'])->name('sumber-foto');
 
 Route::get('/login', [AuthController::class, 'create'])->name('login');
 Route::post('/login', [AuthController::class, 'store'])->name('login.store');

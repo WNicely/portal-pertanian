@@ -123,7 +123,10 @@
 
                 <div class="pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
                     <p class="font-body text-label-sm text-light-outline-variant">© 2026 Institut Pertanian. Seluruh hak cipta dilindungi.</p>
-                    <p class="font-body text-label-sm text-light-outline-variant">Portal Akademik &amp; Kebun Percobaan</p>
+                    <div class="flex flex-wrap items-center justify-center gap-gutter-md">
+                        <a href="{{ route('sumber-foto') }}" class="font-body text-label-sm text-light-outline-variant underline underline-offset-4 hover:text-harvest-yellow transition-colors duration-state-change">Sumber Foto</a>
+                        <p class="font-body text-label-sm text-light-outline-variant">Portal Akademik &amp; Kebun Percobaan</p>
+                    </div>
                 </div>
             </div>
         </footer>

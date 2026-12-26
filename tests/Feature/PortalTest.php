@@ -39,6 +39,18 @@ class PortalTest extends TestCase
         $this->get(route('katalog.show', $padi))->assertOk()
             ->assertSee('Padi Varietas Agrona-3S')
             ->assertSee('Komoditas Lainnya');
+
+        $this->get('/')->assertSee('Sumber Foto', false)
+            ->assertSee(route('sumber-foto'), false);
+
+        $this->get(route('sumber-foto'))->assertOk()
+            ->assertSee('Sumber Foto')
+            ->assertSee('hero_kampus.jpg')
+            ->assertSee('Rudi Winter (Geograph)')
+            ->assertSee('CC BY-SA 2.0')
+            ->assertSee('https://creativecommons.org/licenses/by-sa/2.0/', false)
+            ->assertSee('komoditas_kedelai.jpg')
+            ->assertSee('Catatan Lisensi');
     }
 
     public function test_semua_gambar_publik_adalah_foto_lokal(): void
